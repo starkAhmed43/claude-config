@@ -1,0 +1,64 @@
+{
+  "env": {
+    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet",
+    "ENABLE_CLAUDEAI_MCP_SERVERS": "false"
+  },
+  "attribution": {
+    "commit": ""
+  },
+  "includeCoAuthoredBy": false,
+  "permissions": {
+    "defaultMode": "bypassPermissions"
+  },
+  "model": "sonnet",
+  "hooks": {
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"__HOME__/GitHub/cc-meter/scripts/log-session.py\""
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"__HOME__/GitHub/cc-meter/scripts/update.py\" --check",
+            "async": true
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "python3 \"__HOME__/GitHub/cc-meter/scripts/statusline.py\"",
+    "padding": 0
+  },
+  "enabledPlugins": {
+    "github@claude-plugins-official": false,
+    "cc-meter@cc-meter": true
+  },
+  "extraKnownMarketplaces": {
+    "cc-meter": {
+      "source": {
+        "source": "directory",
+        "path": "__HOME__/GitHub/cc-meter"
+      }
+    }
+  },
+  "effortLevel": "medium",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "autoCompactWindow": "auto"
+    }
+  },
+  "skipDangerousModePermissionPrompt": true,
+  "theme": "auto",
+  "switchModelsOnFlag": false,
+  "agentPushNotifEnabled": true
+}
